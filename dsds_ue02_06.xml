@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wizard SYSTEM "Wizard.dtd">
+
+<wizard>
+	<plugin type="dialogos.plugin.tts">
+	</plugin>
+	<plugin type="dialogos.plugin.sphinx">
+		<att name="language" type="string" value="de_DE"/>
+	</plugin>
+	<graph directed="1" Graphic="1" Layout="points">
+		<att name="width" type="integer" value="1631"/>
+		<att name="height" type="integer" value="879"/>
+		<groovyFunctions></groovyFunctions>
+		<grammar id="00db7b51-47a9-40e0-82e7-c2d9a41751c4">
+			<name>tt02-rechnung</name>
+			<value>root $rechnung;
+$rechnung = $zahl {$=$zahl;}
+  | $zahl $operator $rechnung {$.val=$zahl.val + $operator * $rechnung.val; $.text=$zahl.text + &quot;+&quot; + $operator + &quot;*&quot; + $rechnung.text};
+$zahl = &quot;eins&quot; {$.val=1;   $.text=&quot;eins&quot;;}
+  | &quot;zwei&quot;     {$.val=2;   $.text=&quot;zwei&quot;;}
+  | &quot;drei&quot;     {$.val=3;   $.text=&quot;drei&quot;;}
+  | &quot;vier&quot;     {$.val=4;   $.text=&quot;vier&quot;;}
+  | &quot;fünf&quot;     {$.val=5;   $.text=&quot;fünf&quot;;}
+  | &quot;sechs&quot;    {$.val=6;   $.text=&quot;sechs&quot;;}
+  | &quot;sieben&quot;   {$.val=7;   $.text=&quot;sieben&quot;;}
+  | &quot;acht&quot;     {$.val=8;   $.text=&quot;acht&quot;;}
+  | &quot;neun&quot;     {$.val=9;   $.text=&quot;neun&quot;;}
+  | &quot;zehn&quot;     {$.val=10;  $.text=&quot;zehn&quot;;};
+$operator = &quot;plus&quot; {$=1;}
+  | &quot;minus&quot;        {$=-1;};</value>
+		</grammar>
+		<variable uid="4386161e-2b71-4af0-870f-32ca37b75455">
+			<name>rechnen_erg</name>
+			<type>struct</type>
+			<value></value>
+		</variable>
+		<node uid="7e7293af-6ffa-45af-87d0-26e6cb9c2de0" class="com.clt.diamant.graph.nodes.StartNode">
+			<graphics x="572" y="221" fill="#9999ff"/>
+			<att name="title" type="string" value="Start"/>
+		</node>
+		<node uid="caddc7ac-3505-4989-bf59-14e41917bdab" class="com.clt.diamant.graph.nodes.EndNode">
+			<graphics x="560" y="584" fill="#9999ff"/>
+			<att name="title" type="string" value="End"/>
+		</node>
+		<node uid="cf861c0b-1264-456a-8aa8-106cc5fc81d7" class="edu.cmu.lti.dialogos.sphinx.plugin.SphinxNode">
+			<graphics x="541" y="314" fill="#b20000"/>
+			<att name="title" type="string" value="Speech recognizer"/>
+			<att name="language" type="string" value="Deutsch"/>
+			<att name="grammar" type="string" value="00db7b51-47a9-40e0-82e7-c2d9a41751c4"/>
+		</node>
+		<node uid="dd3ce39b-a924-4bda-b7d0-42f8cffea0aa" class="de.saar.coli.dialogos.marytts.plugin.TTSNode">
+			<graphics x="543" y="409" fill="#00b200"/>
+			<att name="title" type="string" value="Speech synthesis"/>
+			<att name="prompt" type="text">
+				<value>rechnen_erg.text + &quot;evaluates to&quot; + rechnen_erg.val</value>
+			</att>
+			<att name="prompt_type" type="string" value="expression"/>
+			<att name="wait" type="boolean" value="1"/>
+			<att name="await_silence" type="boolean" value="0"/>
+		</node>
+		<edge src="7e7293af-6ffa-45af-87d0-26e6cb9c2de0" tgt="cf861c0b-1264-456a-8aa8-106cc5fc81d7">
+		</edge>
+		<edge src="cf861c0b-1264-456a-8aa8-106cc5fc81d7" tgt="dd3ce39b-a924-4bda-b7d0-42f8cffea0aa">
+			<att name="condition" type="string" value="rechnen_erg"/>
+		</edge>
+		<edge src="dd3ce39b-a924-4bda-b7d0-42f8cffea0aa" tgt="caddc7ac-3505-4989-bf59-14e41917bdab">
+		</edge>
+	</graph>
+</wizard>
