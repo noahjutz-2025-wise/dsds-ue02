@@ -39,8 +39,15 @@ $operator = &quot;plus&quot; {$=1;}
 			<att name="title" type="string" value="Start"/>
 		</node>
 		<node uid="caddc7ac-3505-4989-bf59-14e41917bdab" class="com.clt.diamant.graph.nodes.EndNode">
-			<graphics x="560" y="584" fill="#9999ff"/>
+			<graphics x="575" y="577" fill="#9999ff"/>
 			<att name="title" type="string" value="End"/>
+		</node>
+		<node uid="cec0b67c-92c8-427b-b5fc-af7b631bdeb6" class="com.clt.diamant.graph.nodes.ScriptNode">
+			<graphics x="455" y="387" fill="#99ffff"/>
+			<att name="title" type="string" value="Script"/>
+			<att name="script" type="text">
+				<value>showDialog(rechnen_erg);</value>
+			</att>
 		</node>
 		<node uid="cf861c0b-1264-456a-8aa8-106cc5fc81d7" class="edu.cmu.lti.dialogos.sphinx.plugin.SphinxNode">
 			<graphics x="541" y="314" fill="#b20000"/>
@@ -49,7 +56,7 @@ $operator = &quot;plus&quot; {$=1;}
 			<att name="grammar" type="string" value="00db7b51-47a9-40e0-82e7-c2d9a41751c4"/>
 		</node>
 		<node uid="dd3ce39b-a924-4bda-b7d0-42f8cffea0aa" class="de.saar.coli.dialogos.marytts.plugin.TTSNode">
-			<graphics x="543" y="409" fill="#00b200"/>
+			<graphics x="540" y="470" fill="#00b200"/>
 			<att name="title" type="string" value="Speech synthesis"/>
 			<att name="prompt" type="text">
 				<value>rechnen_erg.text + &quot;evaluates to&quot; + rechnen_erg.val</value>
@@ -60,7 +67,9 @@ $operator = &quot;plus&quot; {$=1;}
 		</node>
 		<edge src="7e7293af-6ffa-45af-87d0-26e6cb9c2de0" tgt="cf861c0b-1264-456a-8aa8-106cc5fc81d7">
 		</edge>
-		<edge src="cf861c0b-1264-456a-8aa8-106cc5fc81d7" tgt="dd3ce39b-a924-4bda-b7d0-42f8cffea0aa">
+		<edge src="cec0b67c-92c8-427b-b5fc-af7b631bdeb6" tgt="dd3ce39b-a924-4bda-b7d0-42f8cffea0aa">
+		</edge>
+		<edge src="cf861c0b-1264-456a-8aa8-106cc5fc81d7" tgt="cec0b67c-92c8-427b-b5fc-af7b631bdeb6">
 			<att name="condition" type="string" value="rechnen_erg"/>
 		</edge>
 		<edge src="dd3ce39b-a924-4bda-b7d0-42f8cffea0aa" tgt="caddc7ac-3505-4989-bf59-14e41917bdab">
